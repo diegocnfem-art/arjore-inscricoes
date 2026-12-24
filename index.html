@@ -105,6 +105,13 @@ input.invalido { border-color: #b91c1c; background: #fef2f2; }
 }
 .btn-copiar:hover { background: #eef4fa; }
 
+.btn-topo {
+  display: block; width: 100%; max-width: 420px; margin: 1.3rem auto 0; background: #1a7a6e; color: #fff;
+  border: none; border-radius: 8px; padding: .95rem 1.5rem; font-size: 1.15rem; font-weight: 700;
+  font-family: inherit; cursor: pointer;
+}
+.btn-topo:hover { background: #156259; }
+
 .cartao-box {
   background: #eef4fa; border: 1px solid #bfdbfe; border-left: 4px solid #1e40af;
   border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1.2rem; color: #142f4a; font-size: .95rem;
@@ -172,6 +179,7 @@ footer {
       <strong>Datas:</strong> 03, 04 e 05 de fevereiro de 2027 ·
       <strong>Realização:</strong> Associação Rondoniense de Jornalismo Digital (ARJORE)
     </div>
+    <button type="button" id="btnTopo" class="btn-topo">Fazer minha inscrição</button>
   </header>
 
   <form id="formInscricao" novalidate>
@@ -396,6 +404,13 @@ function atualizarCartao() {
 form.querySelectorAll('input[name="curso"]').forEach((r) => r.addEventListener('change', atualizarCartao));
 atualizarCartao();
 
+// Botão do topo: leva ao primeiro campo do formulário
+const btnTopo = document.getElementById('btnTopo');
+btnTopo.addEventListener('click', () => {
+  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('nome').focus({ preventScroll: true });
+});
+
 function mostrarErro(campoId, erroId, mensagem) {
   const campo = document.getElementById(campoId);
   const erro = document.getElementById(erroId);
@@ -525,6 +540,7 @@ form.addEventListener('submit', async (e) => {
 
     if (json.ok) {
       form.style.display = 'none';
+      btnTopo.style.display = 'none';
       avisoGeral.classList.remove('visivel');
       document.getElementById('resumoSucesso').innerHTML =
         '<strong>Curso(s):</strong> ' + CURSOS[curso].nome + '<br>' +
